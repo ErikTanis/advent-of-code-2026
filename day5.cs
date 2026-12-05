@@ -1,10 +1,8 @@
-using System.Text.RegularExpressions;
-
 namespace AdventOfCode2026;
 
-public partial class day5
+public class day5
 { 
-    private static int executeOperation(int curr, string instruction)
+    private static int executeOperation(int curr, string instruction, int max = int.MaxValue)
     {
         string strippedOperation = new([..instruction.Skip(1).SkipLast(1)]);
 
@@ -33,14 +31,14 @@ public partial class day5
                 ans = int.Parse(replaced);
                 break;
             default:
-                if(ans % 10 == 0) {
-                    ans += int.Parse(new string([..strippedOperation.Where(char.IsDigit)]));
+                if(ans == 0) {
+                    ans = int.Parse(new string([..strippedOperation.Where(char.IsDigit)]));
                     break;
                 }
                 ans = int.Parse(ans.ToString() + new string([..strippedOperation.Where(char.IsDigit)]));
                 break;
         }
-
+        if(ans > max) return curr;
         return ans;
     }
 
