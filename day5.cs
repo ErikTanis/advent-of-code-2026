@@ -70,7 +70,21 @@ public class day5
 
     private static void Solve2()
     {
-        
+        string[] buttons = File.ReadAllLines("input/input_day5.txt")[0].Split(" ");
+
+        HashSet<int> numbersReached = [0];
+        Queue<int> nextNums = new([0]);
+
+        while (nextNums.TryDequeue(out int current))
+        {
+            foreach (var b in buttons)
+            {
+                int next = executeOperation(current, b, 9999);
+                if (numbersReached.Add(next))
+                    nextNums.Enqueue(next);
+            }
+        }
+        Console.WriteLine(numbersReached.Sum());
     }
 
     public static void Solve()
