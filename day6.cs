@@ -58,8 +58,6 @@ public class day6
         var grid = new int[size, size];
         
         List<int> placed = [startCorner];
-        /* // Create grid from topedge
-        List<List<int>> grid = [[..topedge]]; */
 
         // Set top edge
         grid[0, 0] = startCorner;
