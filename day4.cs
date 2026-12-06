@@ -3,7 +3,7 @@ namespace AdventOfCode2026;
 public class day4
 {
 
-    private static bool patternFits(string pattern, string instructions)
+    private static bool PatternFits(string pattern, string instructions)
     {
         char[] letters = pattern.ToCharArray();
         int length = letters.Length;
@@ -44,7 +44,7 @@ public class day4
             for(int i = 1; i <= line.Length; i++)
             {
                 var proposedPattern = new string([..line.ToCharArray().Take(i)]);
-                if(patternFits(proposedPattern, line))
+                if(PatternFits(proposedPattern, line))
                 {
                     count += proposedPattern.Length;
                     break;
@@ -61,7 +61,7 @@ public class day4
         for(int i = 1; i <= barcode.Length; i++)
         {
             var proposedPattern = new string([..barcode.ToCharArray().Take(i)]);
-            if(patternFits(proposedPattern, barcode))
+            if(PatternFits(proposedPattern, barcode))
             {
                 Console.WriteLine(proposedPattern.Length);
                 break;

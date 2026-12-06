@@ -54,7 +54,7 @@ public class day3
 
     }
 
-    private static double getDistance(Coordinate a, Coordinate b)
+    private static double GetDistance(Coordinate a, Coordinate b)
     {
         int dx = Math.Abs(b.x - a.x);
         int dy = Math.Abs(b.y - a.y);
@@ -88,7 +88,7 @@ public class day3
                 if(a == b) continue;
                 if(treeDistances.ContainsKey((trees[b], trees[a]))) continue;
 
-                treeDistances.Add((trees[a], trees[b]), getDistance(trees[a], trees[b]));
+                treeDistances.Add((trees[a], trees[b]), GetDistance(trees[a], trees[b]));
             }
         }
 
@@ -133,8 +133,8 @@ public class day3
                                 double expectedDia = sideLength * Math.Sqrt(2);
 
                                 // Match diagonal within small range (rounding errors)
-                                if (Math.Abs(getDistance(coordA, coordC) - expectedDia) < 1e-5 &&
-                                    Math.Abs(getDistance(coordB, coordD) - expectedDia) < 1e-5)
+                                if (Math.Abs(GetDistance(coordA, coordC) - expectedDia) < 1e-5 &&
+                                    Math.Abs(GetDistance(coordB, coordD) - expectedDia) < 1e-5)
                                 {
                                     var points = new[] { coordA, coordB, coordC, coordD }
                                         .OrderBy(c => c.x)

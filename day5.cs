@@ -2,7 +2,7 @@ namespace AdventOfCode2026;
 
 public class day5
 { 
-    private static int executeOperation(int curr, string instruction, int max = int.MaxValue)
+    private static int ExecuteOperation(int curr, string instruction, int max = int.MaxValue)
     {
         string strippedOperation = new([..instruction.Skip(1).SkipLast(1)]);
 
@@ -54,13 +54,13 @@ public class day5
             {
                 foreach(var b3 in buttons)
                 {
-                    int o1 = executeOperation(0, b1);
+                    int o1 = ExecuteOperation(0, b1);
                     numbersReached.Add(o1);
 
-                    int o2 = executeOperation(o1, b2);
+                    int o2 = ExecuteOperation(o1, b2);
                     numbersReached.Add(o2);
 
-                    int o3 = executeOperation(o2, b3);
+                    int o3 = ExecuteOperation(o2, b3);
                     numbersReached.Add(o3);
                 }
             }   
@@ -79,7 +79,7 @@ public class day5
         {
             foreach (var b in buttons)
             {
-                int next = executeOperation(current, b, 9999);
+                int next = ExecuteOperation(current, b, 9999);
                 if (numbersReached.Add(next))
                     nextNums.Enqueue(next);
             }

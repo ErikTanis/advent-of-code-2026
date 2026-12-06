@@ -4,7 +4,7 @@ public class day6
 {
     public record TravelDistance(int Number, int Distance);
 
-    private static int getDistance(Dictionary<int, HashSet<int>> connections, int start, int goal)
+    private static int GetDistance(Dictionary<int, HashSet<int>> connections, int start, int goal)
     {
         Queue<TravelDistance> nextPath = new();
         HashSet<int> visited = [start];
@@ -27,7 +27,7 @@ public class day6
         return -1;
     }
 
-    private static Dictionary<int, HashSet<int>> getConnections()
+    private static Dictionary<int, HashSet<int>> GetConnections()
     {
         string[] lines = File.ReadAllLines("input/input_day6.txt");
         Dictionary<int, HashSet<int>> connections = [];
@@ -49,18 +49,25 @@ public class day6
         return connections;
     }
 
+    private static void ReconstructGrid()
+    {
+        
+    }
+
     private static void Solve1()
     {
-        var connections = getConnections();
+        var connections = GetConnections();
 
         int[] corners = [..connections.Where(x => x.Value.Count == 2).Select(x => x.Key)];
 
-        int middle = connections.First(con => corners.Select(corner => getDistance(connections, con.Key, corner)).ToHashSet().Count == 1).Key;
+        int middle = connections.First(con => corners.Select(corner => GetDistance(connections, con.Key, corner)).ToHashSet().Count == 1).Key;
         Console.WriteLine(middle);
     }
 
     private static void Solve2()
     {
+        var connections = GetConnections();
+        int[] corners = [..connections.Where(x => x.Value.Count == 2).Select(x => x.Key)];
         
     }
 

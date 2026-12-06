@@ -5,7 +5,7 @@ namespace AdventOfCode2026;
 public class day2
 {
     
-    private static int getDistance(char a, char b)
+    private static int GetDistance(char a, char b)
     {
         string pattern = "roygbv";
         if(a == b) return pattern.Length;
@@ -17,7 +17,7 @@ public class day2
     {
         char[] instructions = ['r', ..File.ReadAllText("input/input_day2.txt").ToCharArray()];
         var totalDistance = instructions
-            .Zip(instructions.Skip(1), getDistance)
+            .Zip(instructions.Skip(1), GetDistance)
             .Sum();
         Console.WriteLine(totalDistance);
     }
@@ -31,10 +31,10 @@ public class day2
         while(instructions.Count > 0)
         {
             char last = newInstructions.Last();
-            char next = instructions.MaxBy(x => getDistance(last, x));
+            char next = instructions.MaxBy(x => GetDistance(last, x));
             instructions.Remove(next);
             newInstructions.Add(next);
-            count += getDistance(last, next);
+            count += GetDistance(last, next);
         }        
 
         Console.WriteLine(count);
