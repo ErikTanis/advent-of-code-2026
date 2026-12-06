@@ -19,7 +19,7 @@ public class day6
             {
                 if (!visited.Contains(connection))
                 {
-                    visited = [..visited.Append(connection)];
+                    visited.Add(connection);
                     nextPath.Enqueue(new(connection, current.Distance + 1));
                 }
             }
@@ -27,10 +27,10 @@ public class day6
         return -1;
     }
 
-    private static void Solve1()
+    private static Dictionary<int, HashSet<int>> getConnections()
     {
         string[] lines = File.ReadAllLines("input/input_day6.txt");
-        Dictionary<int, HashSet<int>> connections = new();
+        Dictionary<int, HashSet<int>> connections = [];
         foreach(var line in lines)
         {
             var splitLine = line.Split("-");
@@ -46,6 +46,12 @@ public class day6
                 connections[destination].Add(source);
             }
         }
+        return connections;
+    }
+
+    private static void Solve1()
+    {
+        var connections = getConnections();
 
         int[] corners = [..connections.Where(x => x.Value.Count == 2).Select(x => x.Key)];
 
