@@ -7,20 +7,24 @@ public class day8
     {
         string[] lines = File.ReadAllLines("input/input_day8.txt");
         string seed = lines[0].Split(": ")[1];
-        int startIndex = int.Parse(lines[1].Split(": ")[1]);
+        long startIndex = long.Parse(lines[1].Split(": ")[1]);
         int length = int.Parse(lines[2].Split(": ")[1]);
 
-        int minLength = startIndex + length;
-        
-        string extendedSeed = seed;
-        int i = 1;
-        while(extendedSeed.Length < minLength)
-        {
-            string addition = new([..extendedSeed.Skip(i - 1).Take(i).Reverse()]);
-            extendedSeed += addition;
-            i++;
-        }
-        Console.WriteLine(new string([..extendedSeed.Skip(startIndex - 1).Take(length)]));
+        string password = GetPassword(seed, startIndex, length);
+
+        Console.WriteLine(password);
+    }
+
+    private static void Solve2()
+    {
+        string[] lines = File.ReadAllLines("input/input_day8.txt");
+        string seed = lines[0].Split(": ")[1];
+        long startIndex = long.Parse(lines[1].Split(": ")[1]);
+        int length = int.Parse(lines[2].Split(": ")[1]);
+
+        string password = GetPassword(seed, startIndex + 100000000000000, length);
+
+        Console.WriteLine(password);
     }
 
     private static long RevertN(long index, int seedLength)
@@ -35,23 +39,18 @@ public class day8
         return n + totalLength - index;
     }
 
-    private static void Solve2()
+    private static string GetPassword(string seed, long startIndex, int passwordLength)
     {
-        string[] lines = File.ReadAllLines("input/input_day8.txt");
-        string seed = lines[0].Split(": ")[1];
-        long startIndex = long.Parse(lines[1].Split(": ")[1]) + 100000000000000;
-        int length = int.Parse(lines[2].Split(": ")[1]);
-
         string password = "";
 
-        for(int i = 0; i < length; i++)
+        for(int i = 0; i < passwordLength; i++)
         {
             long curr = startIndex + i;
             while(curr > seed.Length) curr = RevertN(curr, seed.Length);
             password += seed[(int)curr-1];
         }
 
-        Console.WriteLine(password);
+        return password;
     }
 
     public static void Solve()
