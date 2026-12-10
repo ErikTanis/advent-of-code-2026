@@ -11,7 +11,7 @@ public class day6
 
         nextPath.Enqueue(new(start, 0));
 
-        while(nextPath.TryDequeue(out TravelDistance current))
+        while(nextPath.TryDequeue(out TravelDistance? current))
         {
             if(current.Number == goal) return current.Distance;
 
